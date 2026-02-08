@@ -20,9 +20,8 @@ def get_tasks(
     user_id = current_user["user_id"]
 
     # Query tasks filtered by user_id to ensure user can only access their own tasks
-    # Convert user_id to string to match the database format
     tasks = session.exec(
-        select(Task).where(Task.user_id == str(user_id))
+        select(Task).where(Task.user_id == user_id)
     ).all()
 
     return tasks
@@ -38,10 +37,9 @@ def create_task(
     user_id = current_user["user_id"]
 
     # Create task with the authenticated user's ID
-    # Convert user_id to string to match the database format
     db_task = Task(
         **task.dict(),
-        user_id=str(user_id)
+        user_id=user_id
     )
 
     session.add(db_task)
@@ -61,9 +59,8 @@ def get_task(
     user_id = current_user["user_id"]
 
     # Query for the task with the given ID that belongs to the current user
-    # Compare UUID directly with UUID and user_id as string with string
     task = session.exec(
-        select(Task).where(Task.id == task_id, Task.user_id == str(user_id))
+        select(Task).where(Task.id == task_id, Task.user_id == user_id)
     ).first()
 
     if not task:
@@ -86,9 +83,8 @@ def update_task(
     user_id = current_user["user_id"]
 
     # Find the task that belongs to the current user
-    # Compare UUID directly with UUID and user_id as string with string
     db_task = session.exec(
-        select(Task).where(Task.id == task_id, Task.user_id == str(user_id))
+        select(Task).where(Task.id == task_id, Task.user_id == user_id)
     ).first()
 
     if not db_task:
@@ -119,9 +115,8 @@ def delete_task(
     user_id = current_user["user_id"]
 
     # Find the task that belongs to the current user
-    # Compare UUID directly with UUID and user_id as string with string
     task = session.exec(
-        select(Task).where(Task.id == task_id, Task.user_id == str(user_id))
+        select(Task).where(Task.id == task_id, Task.user_id == user_id)
     ).first()
 
     if not task:

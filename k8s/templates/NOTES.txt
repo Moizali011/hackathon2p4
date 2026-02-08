@@ -1,0 +1,19 @@
+Thank you for installing {{ .Chart.Name }}!
+
+Your release is named {{ .Release.Name }}.
+
+To learn more about the release, try:
+
+  $ helm status {{ .Release.Name }}
+  $ helm get all {{ .Release.Name }}
+
+Frontend is accessible via NodePort on port {{ .Values.frontend.service.port }}
+Backend is accessible via ClusterIP on port {{ .Values.backend.service.port }}
+
+To access the frontend service externally:
+  export NODE_PORT=$(kubectl get --namespace {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services todo-frontend-service)
+  export NODE_IP=$(kubectl get nodes --namespace {{ .Release.Namespace }} -o jsonpath="{.items[0].status.addresses[0].address}")
+  echo http://$NODE_IP:$NODE_PORT
+
+To access the backend service:
+  kubectl port-forward svc/todo-backend-service {{ .Values.backend.service.port }}:{{ .Values.backend.service.port }}

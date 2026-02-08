@@ -1,0 +1,28 @@
+# Instructions to enable Kubernetes in Docker Desktop and deploy your application
+
+echo "========================================="
+echo "ENABLING KUBERNETES IN DOCKER DESKTOP"
+echo "========================================="
+
+echo ""
+echo "1. Please open Docker Desktop application"
+echo "2. Go to Settings (click the gear icon)"
+echo "3. Navigate to 'General' tab"
+echo "4. Check the box 'Enable Kubernetes'"
+echo "5. Click 'Apply & Restart'"
+echo "6. Wait for Docker Desktop to restart completely"
+echo ""
+
+echo "After enabling Kubernetes, run the following command:"
+echo "kubectl cluster-info"
+echo ""
+echo "You should see output showing the Kubernetes cluster information."
+echo ""
+echo "Then you can deploy your application with:"
+echo "kubectl apply -f k8s-manifests/"
+echo ""
+echo "If you still get validation errors, try:"
+echo "kubectl apply -f k8s-manifests/ --validate=false"
+echo ""
+echo "Your application will be deployed to Kubernetes!"
+echo "========================================="

@@ -1,0 +1,47 @@
+# Complete Step-by-Step Guide: Enable Kubernetes in Docker Desktop and Deploy
+
+## Step 1: Close Docker Desktop (if running)
+- Right-click on Docker Desktop icon in system tray
+- Select "Quit Docker Desktop"
+
+## Step 2: Open Docker Desktop and Enable Kubernetes
+1. Open Docker Desktop application
+2. Wait for it to fully start up
+3. Click on the Docker icon in the system tray (bottom-right corner)
+4. Click on "Settings" (gear icon)
+5. In the Settings window, go to the "General" tab
+6. Check the box that says "Enable Kubernetes"
+7. Click "Apply & Restart"
+8. Wait for Docker Desktop to restart completely (this may take a few minutes)
+
+## Step 3: Verify Kubernetes is Enabled
+After Docker Desktop restarts completely:
+1. Open PowerShell or Command Prompt as Administrator
+2. Run: `kubectl cluster-info`
+3. You should see output showing Kubernetes master and other components
+
+## Step 4: Deploy Your Application to Kubernetes
+Once Kubernetes is confirmed to be running:
+1. Open PowerShell/CMD in your project directory
+2. Run: `kubectl apply -f k8s-manifests/`
+3. Check deployment status: `kubectl get pods -n todo-app`
+
+## Step 5: Access Your Application
+1. Get service information: `kubectl get svc -n todo-app`
+2. Your application will be accessible via the frontend-service
+
+## Troubleshooting:
+If you get validation errors:
+- Use: `kubectl apply -f k8s-manifests/ --validate=false`
+
+If pods don't start:
+- Check logs: `kubectl logs -l app=backend -n todo-app`
+- Check status: `kubectl get pods -n todo-app`
+
+## Alternative Quick Check:
+Run this command to verify everything is working:
+`kubectl get nodes`
+
+You should see at least one node listed.
+
+Remember: This requires Docker Desktop to be restarted with Kubernetes enabled. Once that's done, your application deployment will work seamlessly!
